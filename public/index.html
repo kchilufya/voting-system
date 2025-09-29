@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗳️ Voting System</h1>
+            <div class="auth-section">
+                <button id="showLogin" class="btn">Login</button>
+                <button id="showRegister" class="btn">Register</button>
+                <button id="logout" class="btn" style="display:none;">Logout</button>
+            </div>
+        </header>
+
+        <!-- Authentication Forms -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form">
+                    <h2>Login</h2>
+                    <input type="text" id="loginUsername" placeholder="Username" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button id="loginBtn" class="btn btn-primary">Login</button>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form" style="display:none;">
+                    <h2>Register</h2>
+                    <div class="name-row">
+                        <input type="text" id="registerFirstName" placeholder="First Name" required>
+                        <input type="text" id="registerLastName" placeholder="Last Name" required>
+                    </div>
+                    <input type="text" id="registerUsername" placeholder="Username" required>
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                    <input type="password" id="adminKey" placeholder="Admin Key (optional)" title="Enter admin key to register as admin">
+                    <button id="registerBtn" class="btn btn-primary">Register</button>
+                    <p class="admin-info">Enter admin key: <code>ADMIN_SECRET_KEY_2024</code> to register as admin</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Welcome Message -->
+            <div id="welcomeMessage" class="welcome">
+                <h2>Welcome! Please login or register to continue.</h2>
+            </div>
+
+            <!-- User Dashboard -->
+            <div id="dashboard" style="display:none;">
+                <div class="user-info">
+                    <span id="currentUser"></span>
+                </div>
+
+                <!-- Create Poll Section -->
+                <section class="create-poll">
+                    <h2>Create New Poll</h2>
+                    <input type="text" id="pollTitle" placeholder="Poll Title" required>
+                    <div id="optionsContainer">
+                        <input type="text" class="option-input" placeholder="Option 1" required>
+                        <input type="text" class="option-input" placeholder="Option 2" required>
+                    </div>
+                    <button id="addOption" class="btn btn-secondary">Add Option</button>
+                    <button id="createPoll" class="btn btn-primary">Create Poll</button>
+                </section>
+
+                <!-- Polls List -->
+                <section class="polls-section">
+                    <h2>Available Polls</h2>
+                    <button id="refreshPolls" class="btn btn-secondary">Refresh Polls</button>
+                    <div id="pollsList"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Messages -->
+        <div id="messages"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
